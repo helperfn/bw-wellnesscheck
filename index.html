@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitCheck Body Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and calm; a considered wellness company, not a clinic
+   IDEA a personal fit label: the product's real traits laid against your own comfort zones
+   PICTURE the fit label card, with meters where the product's band meets yours
+   COLOUR warm sand ground, deep ocean blue #005995 accent, warm near-black ink, teal fits, coral clashes
+   TYPE Manrope throughout, heavy weights for titles
+   LAYOUT laptop: profile column left, fit label right; phone: label, then profile */
+:root,:root[data-theme=dark]{color-scheme:light;
+--bg:#f6f1e9;--ink:#1d1b18;--mute:#5f5a52;
+--blue:#005995;--blued:#004473;--soft:#ede5d8;
+--line:#e0d5c3;--good:#1e7f6e;--warn:#a8640a;--bad:#c4433a;
+--card:#fffcf7;--deep:#063a5e;--pale:#cfe6f5;--onblue:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Manrope",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:18px max(5vw,16px) 0}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;max-width:1240px;margin:0 auto}
+.brand{font-weight:800;font-size:26px;letter-spacing:-.02em}
+.brand b{color:var(--pale)}
+.brand span{color:#b9cfdf;font-weight:500;font-size:15px;margin-left:10px;letter-spacing:0}
+.note{font-size:13px;color:#b9cfdf;max-width:1240px;margin:0 auto}
+nav{display:flex;gap:4px;max-width:1240px;margin:14px auto 0;overflow-x:auto}
+nav{gap:10px;margin:0;flex-wrap:wrap}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 16px;font-weight:600;min-height:44px;border:1.5px solid rgba(255,255,255,.45);border-radius:10px;display:inline-flex;align-items:center}
+nav a:hover{border-color:#fff}
+nav a[aria-current=page]{background:var(--pale);color:#06304d;border-color:var(--pale)}
+nav a:focus-visible{outline-color:var(--pale)}
+.hero{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,52px) 0 clamp(28px,4vw,44px)}
+.hero h1{color:#fff}
+.hero p{color:#d6e3ec;margin:10px 0 0;max-width:64ch;font-size:17px}
+.hero .hl{color:var(--pale);font-weight:700;font-size:16px;margin-top:12px}
+.stepline{font:500 14px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);margin:0 0 4px}
+.stepline b{font-family:"Manrope",sans-serif;color:var(--blue);font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:clamp(32px,4vw,56px) max(5vw,16px) 72px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance;font-weight:800}
+h2{font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--mute);margin:0 0 24px;max-width:62ch}
+.view[hidden]{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.grid.rev{grid-template-columns:minmax(0,1fr) minmax(0,360px)}
+.panel{background:transparent;border:0;padding:0}
+.q{margin:0 0 26px;border:0;padding:0}
+.q legend{font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;color:var(--ink);padding:9px 14px;min-height:44px;font-size:15px;font-weight:500}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.label{background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.lhead{background:var(--deep);color:var(--onblue);padding:24px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.lhead small{display:block;opacity:.85;font-size:14px}
+.lhead b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.02em}
+.score{text-align:center;background:var(--onblue);color:var(--blued);border-radius:16px;padding:10px 14px;min-width:96px}
+.score b{font-size:34px;line-height:1}
+.score span{display:block;font-size:13px;font-weight:600}
+.verdict{padding:14px 28px;font-weight:600;border-bottom:1.5px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.rows{padding:4px 28px 8px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.rn{font-weight:700;font-size:15px}
+.track{position:relative;height:30px;border-radius:999px;background:var(--soft)}
+.zone{position:absolute;top:0;bottom:0;border-radius:999px;background:color-mix(in srgb,var(--good) 22%,transparent);border:2px dashed var(--good)}
+.prod{position:absolute;top:5px;bottom:5px;border-radius:999px;background:var(--blue);transition:left .4s,width .4s}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.row .ends{display:none}
+.row:first-child .ends{display:flex}
+.pill{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.p-good{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.p-warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.p-bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.why{grid-column:2/4;font-size:14px;color:var(--mute);margin:0}
+.why strong{display:block;color:var(--ink);font-weight:600;margin-top:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);padding:0 28px 18px}
+.key i{display:inline-block;width:22px;height:10px;border-radius:9px;vertical-align:middle;margin-right:6px}
+.sect{padding:24px 28px;border-top:1.5px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.steps b{color:var(--blue);white-space:nowrap}
+.btn{border:0;background:var(--blue);color:var(--onblue);border-radius:12px;padding:11px 18px;min-height:44px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn[aria-pressed=true]{background:var(--good)}
+.asks{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.alts{display:grid;gap:10px;margin-top:4px}
+.alt{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-align:left;min-height:44px}
+.alt[aria-current=true]{border-color:var(--blue)}
+.src{font-size:13px;color:var(--mute);margin:14px 0 0}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0 4px;max-width:440px}
+.cell{aspect-ratio:1;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.cell.on{background:var(--blue);color:var(--onblue);font-weight:700}
+.cell.warn{background:var(--warn);color:#fff}
+.cell.bad{background:var(--bad);color:#fff}
+.log{display:grid;gap:16px}
+.entry{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
+.entry header{all:unset;display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.entry p{margin:6px 0 0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.reply{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:15px}
+.bars{display:grid;gap:20px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px 16px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.bar h3{margin:0;font-size:17px}
+.bar p{margin:2px 0 8px;font-size:14px;color:var(--mute)}
+.meter{height:14px;background:var(--soft);border-radius:999px;overflow:hidden;display:flex}
+.meter i{display:block;background:var(--blue);height:100%;transition:width .4s}
+.meter i+i{background:var(--good)}
+.count{font-size:14px;color:var(--mute);margin-top:4px}
+.count b{color:var(--ink);font-size:16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--blued);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+.empty{color:var(--mute);font-size:15px}
+footer{border-top:1.5px solid var(--line);padding:18px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center}
+@media(min-width:821px){#editProf{display:none}}
+@media(max-width:820px){.grid,.grid.rev{grid-template-columns:minmax(0,1fr)}.grid>.first{order:-1}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto}.row .pill{grid-column:2;grid-row:1;justify-self:end}.row .tw{grid-column:1/3}.why{grid-column:1/3}.bar{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr);gap:0}.lhead{padding:18px}.rows,.verdict,.sect,.key{padding-left:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">Fit<b>Check</b><span>for Be Bodywise customers</span></div>
+    <nav aria-label="Sections">
+      <a href="#fit" data-v="fit">1. Find my fit</a>
+      <a href="#checkin" data-v="checkin">2. Check in</a>
+      <a href="#ask" data-v="ask">3. Ask for a better fit</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <h1 id="hTitle">Every body is different. See how a product fits yours.</h1>
+    <p id="hLede">Answer a few questions. We'll flag anything that might not suit you before you buy.</p>
+  </div>
+</header>
+
+<main>
+<section class="view" id="v-fit">
+  <div class="grid">
+    <form class="panel" id="prof" aria-label="Your profile"></form>
+    <div class="first">
+      <article class="label" id="label" aria-live="polite"></article>
+      <div class="sect" style="padding:18px 0 0;border:0">
+        <h2>Other options for this goal</h2>
+        <div class="alts" id="alts"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-checkin" hidden>
+  <div class="grid">
+    <form class="panel" id="ci" aria-label="New check-in">
+      <div class="q"><label class="rn" for="ciProd">Product</label><select id="ciProd" style="margin-top:8px"></select></div>
+      <div class="q"><label class="rn" for="ciDay">Days since you started</label><input id="ciDay" type="number" min="1" max="120" value="7" inputmode="numeric" style="margin-top:8px"></div>
+      <div id="ciQs"></div>
+      <button class="btn" type="submit" style="width:100%">Save check-in</button>
+    </form>
+    <div class="first">
+      <h2 id="stripTitle">Your first six weeks</h2>
+      <div class="strip" id="strip" aria-label="Check-in calendar"></div>
+      <p class="src" style="margin:0 0 18px">Each square is a day. Coloured squares are check-ins: blue is fine, amber is a heads-up, coral needs action.</p>
+      <div class="log" id="log"></div>
+      <p class="src" id="sampleNote">The first two check-ins are sample entries so you can see how it works. <button class="btn ghost" type="button" id="clearLog" style="min-height:36px;padding:6px 12px;margin-left:6px">Clear log</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-ask" hidden>
+  <div class="grid rev">
+    <div class="first">
+      <div class="bars" id="bars"></div>
+      <p class="src">Blue = requests from 6 customer interviews (December 2026). Aqua = your picks. In this prototype, your picks are saved in this browser only.</p>
+    </div>
+    <form class="panel" id="idea" aria-label="Suggest something">
+      <h2>Something else?</h2>
+      <label for="ideaTxt" class="rn">What would make a product fit you better?</label>
+      <textarea id="ideaTxt" rows="4" maxlength="280" style="margin:8px 0 12px" placeholder="For example: a travel-size body wash"></textarea>
+      <button class="btn" type="submit" style="width:100%">Send suggestion</button>
+      <div class="log" id="ideas" style="margin-top:14px"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Student prototype, not affiliated with Be Bodywise or Mosaic Wellness. Traits come from customer reports, not lab tests. Not medical advice.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("fitcheck:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("fitcheck:"+k,JSON.stringify(v))}catch(e){}}};
+
+/* Questions */
+const Q=[
+ {id:"goal",t:"What do you want help with?",o:[["underarm","Dark underarms"],["hair","Hair fall or thinning"],["body","Rough or bumpy skin"],["acne","Pimples"],["sun","Sun protection"]]},
+ {id:"scent",t:"How do you feel about fragrance?",o:[["any","Strong is fine"],["mild","Mild only"],["none","No fragrance"]]},
+ {id:"sens",t:"Does your skin react easily?",o:[["no","Rarely"],["some","Sometimes"],["yes","Often"]]},
+ {id:"tex",t:"Texture you prefer",o:[["light","As light as possible"],["any","Don't mind"]]},
+ {id:"tone",t:"Your skin tone",o:[["light","Fair to light"],["medium","Medium to wheatish"],["deep","Dusky to deep"]]},
+ {id:"cycle",t:"Do breakouts follow your period?",o:[["yes","Yes, often"],["no","No"],["unsure","Not sure"]],when:p=>p.goal==="acne"}
+];
+const zone={scent:{any:[1,5],mild:[1,3],none:[1,1]},sens:{no:[1,5],some:[1,3],yes:[1,2]},tex:{light:[1,2],any:[1,5]},tone:{light:[1,1],medium:[2,2],deep:[3,3]}};
+
+/* Product traits: from customer interviews (n = number of reports) */
+const P=[
+ {id:"aqua",goal:"underarm",name:"6% AHA BHA Underarm Roll On",v:"Aqua",
+  scent:[5,5,"4 of 4 roll-on users called the Aqua scent strong at first"],tex:[1,2,"Glides on, dries fast, no sticky feel or marks on clothes"],act:[2,3,"1 of 4 felt slight tingling for the first few uses, which settled"],
+  steps:[["Days 1–5","Smooth, quick-drying application. A light tingle is possible early on."],["Weeks 1–2","Scent feels less strong for most people once they're used to it."],["Weeks 3–6","Customers reported visible fading of darkness and a more even tone after a few weeks of daily use."]]},
+ {id:"flora",goal:"underarm",name:"6% AHA BHA Underarm Roll On",v:"Flora",
+  scent:[null,null,"Too few scent ratings yet. Check in after trying it to help others"],tex:[1,2,"Same base as Aqua: easy to apply"],act:[2,3,"Same actives as Aqua, so expect the same early tingle for some"],
+  steps:[["Days 1–5","Same formula as Aqua with a different scent."],["Weeks 3–6","Customers reported reduced pigmentation with regular use."]]},
+ {id:"serum",goal:"hair",name:"Advanced Hair Growth Serum",v:"With Biotin Hair Gummies",
+  tex:[4,4,"A customer found it heavy and that it left hair looking oily"],act:[1,2,"No irritation reported"],
+  steps:[["Weeks 1–4","Build the habit. Apply to the scalp rather than the lengths to limit the oily look."],["Months 2–3+","A customer noticed new baby hairs after consistent use across several bottles."]]},
+ {id:"wash",goal:"body",name:"1% Salicylic Ceramide Body Wash",v:"",
+  scent:[3,3,"Customers liked the fragrance"],tex:[1,2,"Lathers light, rinses clean"],act:[1,2,"2 of 2 users reported no irritation or dryness"],
+  steps:[["Week 1","Skin feels smoother after the first few washes."],["Weeks 2–4","Customers said it kept skin hydrated, with no dryness."]]},
+ {id:"scrub",goal:"body",name:"10% AHA Body Scrub",v:"",
+  tex:[2,3,"Moisturising feel"],act:[1,2,"Described as gentle while exfoliating"],
+  steps:[["Week 1","Use 2–3 times a week on damp skin. Customers found it gentle."],["Weeks 2–4","Smoother, softer-feeling skin."]]},
+ {id:"patch",goal:"acne",name:"Hydrocolloid Acne Pimple Patch",v:"",
+  scent:[1,1,"Unscented"],act:[1,1,"No irritation reported"],cyc:"Worked about half the time for a customer; it didn't help with breakouts tied to her cycle",
+  steps:[["Overnight","Put it on a clean, dry spot and leave it on for several hours."],["Ongoing","Best for everyday spots. If breakouts follow your cycle, track them in Check in."]]},
+ {id:"spf",goal:"sun",name:"Ultra Light Sunscreen SPF 50+",v:"",
+  tex:[1,2,"Felt less clogging and oily than other brands a regular sunscreen user had tried"],shade:[1,2,"Reported to blend less seamlessly on darker skin tones"],
+  steps:[["Daily","Apply generously as the last step of your morning routine."],["Every 2–3 hrs outdoors","Reapply, especially after sweating."]]}
+];
+
+/* Variant requests (seeded from interviews) */
+const R=[
+ {id:"rollon-mild",ask:"I'd buy a milder scent",t:"Roll On in a milder scent",d:"Same results, softer fragrance",n:3},
+ {id:"rollon-ff",ask:"I'd buy a fragrance-free one",t:"Fragrance-free Roll On",d:"For sensitive skin and sensitive noses",n:1},
+ {id:"rollon-big",ask:"I'd buy a bigger pack",t:"Larger Roll On pack",d:"For people who use it up quickly",n:1},
+ {id:"serum-light",ask:"I'd buy a lighter serum",t:"Lightweight hair growth serum",d:"Non-greasy, so hair doesn't look oily",n:1},
+ {id:"spf-deep",ask:"I'd buy one for deeper skin tones",t:"Sunscreen made for deeper skin tones",d:"Blends without a cast on dusky to deep skin",n:1},
+ {id:"patch-cycle",ask:"I'd buy cycle-specific patches",t:"Patches for cycle-linked breakouts",d:"Different patch types for different kinds of acne",n:1}
+];
+
+let prof=store.get("prof",{goal:"underarm",scent:"mild",sens:"some",tex:"light",tone:"medium",cycle:"unsure"});
+let pick=store.get("pick","aqua");
+let votes=store.get("votes",{});
+let log=store.get("log",null);
+let ideas=store.get("ideas",[]);
+if(!log){log=[{s:1,p:"aqua",d:3,a:{scent:"strong",tex:"ok",skin:"tingle",res:"none"}},{s:1,p:"aqua",d:21,a:{scent:"ok",tex:"ok",skin:"calm",res:"some"}}]}
+
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2200)};
+
+/* Fit engine */
+function judge(prod,key,uz){
+ const r=prod[key];if(!r)return null;
+ if(r[0]===null)return {st:"warn",r,uz,why:r[2]};
+ const gap=r[0]-uz[1];
+ const st=gap<=0?"good":gap===1?"warn":"bad";
+ return {st,r,uz,why:r[2]};
+}
+function fit(prod,p){
+ const rows=[];
+ const add=(k,name,ends,j)=>{if(j)rows.push({k,name,ends,...j})};
+ add("scent","Scent",["None","Strong"],judge(prod,"scent",zone.scent[p.scent]));
+ add("tex","Texture",["Airy","Rich"],judge(prod,"tex",zone.tex[p.tex]));
+ add("act","Gentleness",["Calm","Active"],judge(prod,"act",zone.sens[p.sens]));
+ if(prod.shade){const t=zone.tone[p.tone][0];const ok=t>=prod.shade[0]&&t<=prod.shade[1];
+  rows.push({k:"shade",name:"Skin tone",ends:["Light","Deep"],st:ok?"good":"warn",r:prod.shade,uz:zone.tone[p.tone],why:prod.shade[2],scale:3})}
+ if(prod.cyc)rows.push({k:"cyc",name:"Breakout type",st:p.cycle==="yes"?"warn":"good",why:p.cycle==="yes"?prod.cyc:"Good for everyday spots"});
+ const w=rows.filter(r=>r.st==="warn").length,b=rows.filter(r=>r.st==="bad").length;
+ return {rows,w,b,score:Math.max(5,100-15*w-35*b)};
+}
+const advice={
+ "aqua:scent:bad":["The scent is well above your comfort zone. Try Flora, or ask for a milder or fragrance-free version.",["rollon-mild","rollon-ff"]],
+ "aqua:scent:warn":["A bit stronger than you like. Most people said they got used to it within a few uses.",["rollon-mild"]],
+ "flora:scent:warn":[null,["rollon-ff"]],
+ "act:warn":["Patch-test on a small area for 2 days first. Mild early tingling is common. Stop if it burns or stays red.",["rollon-ff"]],
+ "act:bad":["Likely too active for your skin. Patch-test first, or wait for a gentler version.",["rollon-ff"]],
+ "serum:tex:bad":["Customers found it can leave hair looking oily. Apply to the scalp only, ideally on a night before a hair wash.",["serum-light"]],
+ "serum:tex:warn":["A little heavier than you like. Apply to the scalp only.",["serum-light"]],
+ "spf:shade:warn":["Customers with deeper skin tones found it doesn't blend in fully. Rub in well, in thin layers.",["spf-deep"]],
+ "patch:cyc:warn":["Patches helped with everyday spots more than cycle-linked ones. Log breakouts in Check in to spot your pattern.",["patch-cycle"]]
+};
+const adv=(prod,row)=>advice[prod.id+":"+row.k+":"+row.st]||advice[row.k+":"+row.st]||null;
+
+/* Render: profile */
+function renderProf(){
+ $("#prof").innerHTML=Q.filter(q=>!q.when||q.when(prof)).map(q=>`<fieldset class="q"><legend>${q.t}</legend><div class="chips">${q.o.map(([v,l])=>`<button type="button" class="chip" data-q="${q.id}" data-v="${v}" aria-pressed="${prof[q.id]===v}">${l}</button>`).join("")}</div></fieldset>`).join("")+`<p class="src" style="margin:0">Saved on this device. No name or contact details needed.</p>`;
+}
+const pos=(v,sc)=>((v-1)/(sc-1))*100;
+function bandCss(r,sc,pad){const a=pos(r[0],sc)/100,b=pos(r[1],sc)/100;return `left:calc((100% - ${pad}px) * ${a});width:calc((100% - ${pad}px) * ${b-a} + ${pad}px)`}
+function renderFit(){
+ const opts=P.filter(x=>x.goal===prof.goal).map(x=>({x,f:fit(x,prof)})).sort((a,b)=>b.f.score-a.f.score);
+ let cur=opts.find(o=>o.x.id===pick)||opts[0];
+ const {x,f}=cur;
+ const verdict=f.b?`${f.b} clash${f.b>1?"es":""} with your profile. Read before buying.`:f.w?`Good fit, with ${f.w} thing${f.w>1?"s":""} to know.`:"Great fit for your profile.";
+ const needs=new Set();
+ const rows=f.rows.map(r=>{
+  const a=adv(x,r);if(a)a[1].forEach(id=>needs.add(id));
+  const pl=r.st==="good"?["p-good","Fits"]:r.st==="warn"?["p-warn","Heads-up"]:["p-bad","Clash"];
+  const sc=r.scale||5;
+  const tw=r.ends?`<div class="tw"><div class="track"><div class="zone" style="${bandCss(r.uz,sc,30)}"></div>${r.r[0]!==null?`<div class="prod" style="${bandCss(r.r,sc,20)}"></div>`:""}</div><div class="ends"><span>${r.ends[0]}</span><span>${r.ends[1]}</span></div></div>`:`<div class="tw"></div>`;
+  return `<div class="row"><div class="rn">${r.name}</div>${tw}<span class="pill ${pl[0]}">${pl[1]}</span><p class="why">${esc(r.why)}${a&&a[0]?`<br><strong>${esc(a[0])}</strong>`:""}</p></div>`}).join("");
+ const asks=[...needs].slice(0,1).map(id=>{const q=R.find(r=>r.id===id);return `<button type="button" class="btn ${votes[id]?"":"ghost"}" data-vote="${id}" aria-pressed="${!!votes[id]}">${votes[id]?"✓ You asked for this":q.ask}</button>`}).join("");
+ $("#label").innerHTML=`<div class="lhead"><div><small>${x.id===opts[0].x.id?"Your best match":"You're viewing"}${x.v?` · ${esc(x.v)}`:""}</small><b>${esc(x.name)}</b></div><div class="score"><b>${f.score}</b><span>fit score</span></div></div>
+  <div class="verdict"><span>${verdict}</span><button type="button" class="btn ghost" id="editProf" style="min-height:40px;padding:6px 14px">Edit my answers</button></div><div class="rows">${rows}</div>
+  <div class="key"><span><i style="background:color-mix(in srgb,var(--good) 22%,transparent);border:2px dashed var(--good)"></i>Your comfort zone</span><span><i style="background:var(--blue)"></i>This product, as customers report it</span></div>
+  <div class="sect"><h2>What to expect</h2><ol class="steps">${x.steps.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join("")}</ol>
+  <div class="asks"><a class="btn" href="#checkin" data-start="${x.id}" style="text-decoration:none;display:inline-flex;align-items:center">Started it? Check in</a>${asks}</div></div>`;
+ $("#alts").innerHTML=opts.map(o=>`<button type="button" class="alt" data-pick="${o.x.id}" aria-current="${o.x.id===x.id}"><span><b>${esc(o.x.name)}</b>${o.x.v?` <span style="color:var(--mute)">· ${esc(o.x.v)}</span>`:""}</span><span class="pill ${o.f.b?"p-bad":o.f.w?"p-warn":"p-good"}">${o.f.score}</span></button>`).join("");
+}
+
+/* Check in */
+const CQ=[
+ {id:"scent",t:"Scent",o:[["strong","Too strong"],["ok","Just right"],["faint","Barely there"]]},
+ {id:"tex",t:"Texture",o:[["heavy","Too heavy or oily"],["ok","Feels good"]]},
+ {id:"skin",t:"Skin",o:[["calm","Calm"],["tingle","Slight tingle, fading"],["irrit","Irritation that stays"]]},
+ {id:"res",t:"Results so far",o:[["none","Nothing yet"],["some","A little"],["clear","Clearly visible"]]}
+];
+let draft={scent:"ok",tex:"ok",skin:"calm",res:"none"};
+const lab=(q,v)=>CQ.find(c=>c.id===q).o.find(o=>o[0]===v)[1];
+function reply(e){
+ const p=P.find(x=>x.id===e.p),a=e.a,out=[];let lvl="on";
+ if(a.skin==="irrit"){out.push("Stop using it and give your skin a break. If redness or burning continues, see a dermatologist.");lvl="bad"}
+ else if(a.skin==="tingle"){out.push(e.d<=7?"Mild tingling in the first week is something other customers felt too, and it settled. Keep an eye on it.":"Tingling past the first week isn't typical. Try every other day, and stop if it gets worse.");if(lvl!=="bad")lvl=e.d<=7?"on":"warn"}
+ if(a.scent==="strong"){out.push("You're not alone: most roll-on users said the same. Want a milder version?");if(lvl==="on")lvl="warn"}
+ if(a.tex==="heavy"){out.push(p.id==="serum"?"Try the scalp only, on nights before a hair wash.":"Use a smaller amount and let it absorb.");if(lvl==="on")lvl="warn"}
+ if(a.res==="none"&&!out.length)out.push(e.d<21?"Too early to judge. Customers saw changes after a few weeks of regular use.":"No change after 3+ weeks? Check you're using it daily. If you are, this product may not suit you.");
+ if(a.res!=="none"&&!out.length)out.push("That's progress. Keep going, and check in again in a couple of weeks.");
+ const ask=a.scent==="strong"?(p.goal==="underarm"?"rollon-mild":null):a.tex==="heavy"&&p.id==="serum"?"serum-light":a.skin!=="calm"&&p.goal==="underarm"?"rollon-ff":null;
+ return {lvl,txt:out.join(" "),ask};
+}
+function renderCI(){
+ $("#ciProd").innerHTML=P.map(x=>`<option value="${x.id}">${esc(x.name)}${x.v?` (${esc(x.v)})`:""}</option>`).join("");
+ if(renderCI.start)$("#ciProd").value=renderCI.start;
+ $("#ciQs").innerHTML=CQ.map(q=>`<fieldset class="q"><legend>${q.t}</legend><div class="chips">${q.o.map(([v,l])=>`<button type="button" class="chip" data-cq="${q.id}" data-v="${v}" aria-pressed="${draft[q.id]===v}">${l}</button>`).join("")}</div></fieldset>`).join("");
+}
+function renderLog(){
+ const pid=$("#ciProd").value||"aqua";
+ const mine=log.filter(e=>e.p===pid);
+ const byDay={};mine.forEach(e=>{byDay[e.d]=reply(e).lvl});
+ $("#stripTitle").textContent="Your first six weeks: "+(P.find(x=>x.id===pid)||P[0]).name;
+ $("#strip").innerHTML=Array.from({length:42},(_,i)=>{const d=i+1,l=byDay[d];return `<div class="cell ${l||""}" title="Day ${d}">${l?d:(d%7===1?d:"")}</div>`}).join("");
+ const items=[...log].sort((a,b)=>b.d-a.d||0);
+ $("#log").innerHTML=items.length?items.map(e=>{const p=P.find(x=>x.id===e.p),r=reply(e);const pl=r.lvl==="bad"?"p-bad":r.lvl==="warn"?"p-warn":"p-good";
+  return `<div class="entry"><header><span>Day ${e.d} · ${esc(p.name)}${p.v?` (${esc(p.v)})`:""}</span><span class="pill ${pl}">${r.lvl==="bad"?"Act now":r.lvl==="warn"?"Heads-up":"On track"}</span></header>
+  <p style="color:var(--mute);font-size:14px">${Object.keys(e.a).map(k=>`${CQ.find(c=>c.id===k).t}: ${lab(k,e.a[k])}`).join(" · ")}</p>
+  <div class="reply">${esc(r.txt)}${r.ask?` <button type="button" class="btn ${votes[r.ask]?"":"ghost"}" data-vote="${r.ask}" aria-pressed="${!!votes[r.ask]}" style="margin-top:8px;min-height:38px;padding:6px 12px">${votes[r.ask]?"✓ Added":"I'd buy: "+R.find(q=>q.id===r.ask).t}</button>`:""}</div></div>`}).join(""):`<p class="empty">No check-ins yet. Save your first one to start your timeline.</p>`;
+ $("#sampleNote").hidden=!log.some(e=>e.s);
+}
+
+/* Ask */
+function renderAsk(){
+ const max=Math.max(...R.map(r=>r.n+(votes[r.id]?1:0)));
+ $("#bars").innerHTML=[...R].sort((a,b)=>(b.n+(votes[b.id]?1:0))-(a.n+(votes[a.id]?1:0))).map(r=>{const v=votes[r.id]?1:0,t=r.n+v;
+  return `<div class="bar"><div><h3>${r.t}</h3><p>${r.d}</p><div class="meter" aria-hidden="true"><i style="width:${r.n/max*100}%"></i><i style="width:${v/max*100}%"></i></div><div class="count"><b>${t}</b> ${t===1?"person wants":"people want"} this${v?", including you":""}</div></div>
+  <button type="button" class="btn ${v?"":"ghost"}" data-vote="${r.id}" aria-pressed="${!!v}">${v?"✓ You want this":"I'd buy this"}</button></div>`}).join("");
+ $("#ideas").innerHTML=ideas.map(t=>`<div class="entry"><p style="margin:0">${esc(t)}</p></div>`).join("");
+}
+
+/* Routing */
+const HERO={fit:["Every body is different. See how a product fits yours.","Answer a few questions. We'll flag anything that might not suit you before you buy."],
+ checkin:["How is it going?","A 20-second check-in. We'll tell you what's normal and what isn't."],
+ ask:["Versions customers are asking for","Tap the ones you'd buy, so the team builds what people actually need."]};
+function show(){
+ const v=["fit","checkin","ask"].includes(location.hash.slice(1))?location.hash.slice(1):"fit";
+ document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);
+ $("#hTitle").textContent=HERO[v][0];$("#hLede").textContent=HERO[v][1];
+ document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(v==="checkin"){renderCI();renderLog()}
+ if(v==="ask")renderAsk();
+}
+
+/* Events */
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-q]");
+ if(c){prof[c.dataset.q]=c.dataset.v;if(c.dataset.q==="goal")pick=null;store.set("prof",prof);store.set("pick",pick);renderProf();renderFit();return}
+ const a=e.target.closest("[data-pick]");
+ if(a){pick=a.dataset.pick;store.set("pick",pick);renderFit();$("#label").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});return}
+ const q=e.target.closest("[data-cq]");
+ if(q){draft[q.dataset.cq]=q.dataset.v;q.parentNode.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b===q));return}
+ const v=e.target.closest("[data-vote]");
+ if(v){const id=v.dataset.vote;votes[id]=!votes[id];if(!votes[id])delete votes[id];store.set("votes",votes);toast(votes[id]?"Added. The team will see you want this.":"Removed your vote.");renderFit();renderAsk();if(!$("#v-checkin").hidden)renderLog();return}
+ if(e.target.closest("#editProf")){$("#prof").scrollIntoView({block:"start"});$("#prof .chip[aria-pressed=true]")?.focus({preventScroll:true});return}
+ const s=e.target.closest("[data-start]");
+ if(s){renderCI.start=s.dataset.start}
+});
+$("#ci").addEventListener("change",e=>{if(e.target.id==="ciProd"){renderCI.start=e.target.value;renderLog()}});
+$("#ci").addEventListener("submit",e=>{e.preventDefault();
+ const d=Math.min(120,Math.max(1,parseInt($("#ciDay").value,10)||1));
+ log=log.filter(x=>!x.s);log.push({p:$("#ciProd").value,d,a:{...draft}});store.set("log",log);renderLog();toast("Check-in saved.");$("#log").scrollIntoView({block:"nearest"})});
+$("#clearLog").addEventListener("click",()=>{log=[];store.set("log",log);renderLog();toast("Log cleared.")});
+$("#idea").addEventListener("submit",e=>{e.preventDefault();const t=$("#ideaTxt").value.trim();if(!t){toast("Write a suggestion first.");return}ideas.unshift(t);ideas=ideas.slice(0,10);store.set("ideas",ideas);$("#ideaTxt").value="";renderAsk();toast("Thanks. Suggestion saved.")});
+window.addEventListener("hashchange",show);
+
+renderProf();renderFit();show();
+}
+</script>
+</body>
+</html>
